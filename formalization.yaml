@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 827: Four Points with Distinct Circumradii from Nine Points (Martinez-Roldan-Pensado 2015)"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Erdos827.erdos_827.variants.n_four_le: every 9 points in R^2 in general position (no 3 collinear, no 4 concyclic) contain 4 points whose 4 triangles determine pairwise distinct circumradii.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "51M04"
+
+sources:
+  - title: "Points defining triangles with distinct circumradii"
+    authors:
+      - "Leonardo Martinez"
+      - "Edgardo Roldan-Pensado"
+    id: "https://arxiv.org/abs/1402.6276"
+    type: "paper"
+    location: "Acta Math. Hungar. 145 (2015), 136-141"
+    relationship: "formalizes"
+    note: "Proves uniqueness of circumcircles of non-collinear triples and that at most two circles of a given radius pass through a fixed pair of points; hence each of the 36 chords of a 9-point general-position set yields at most 3 bad pairs, bounding bad 4-subsets by 36 * 3 = 108 < 126 = C(9, 4)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/827.lean"
+    relationship: "adapts"
+    note: "Verbatim target statement Erdos827.erdos_827.variants.n_four_le from FormalConjectures/ErdosProblems/827.lean."
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of Erdos827.erdos_827.variants.n_four_le using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Erdos827.erdos_827.variants.n_four_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Self-contained planar circle uniqueness and chord double-counting proof establishing 36 * 3 = 108 < 126 = C(9, 4)."
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified with formalization.yaml v0.4 schema, check-lake-manifest.sh, Lean 4.35.0
+    (-DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "Erdos827"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/827.lean"
+      lean: "Erdos827.erdos_827.variants.n_four_le"
+      module: "Challenge"
+      status: "proved"
+      note: "Upper bound n_4 <= 9 on planar general-position points with distinct circumradii."
